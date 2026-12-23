@@ -1,0 +1,5 @@
+# Keep Linux line endings so scripts work in Ubuntu
+* text=auto eol=lf
+*.bin binary
+*.png binary
+*.jpg binary
