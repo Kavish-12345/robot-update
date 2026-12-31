@@ -1,0 +1,15 @@
+# Runs the robot software container.
+# Pick the version with ROBOT_VERSION, e.g.:
+#   ROBOT_VERSION=1.0.0 docker compose -f docker/docker-compose.yml up -d
+services:
+  robot:
+    image: robot:${ROBOT_VERSION:-1.0.0}
+    container_name: robot
+    # Share the laptop's network so ROS 2 tools on the laptop
+    # (ros2 topic hz, the health check) can see the container's topics.
+    network_mode: host
+    environment:
+      # Talk over the network (UDP) only. The default shared-memory transport
+      # can fail between a root container and your normal user on the laptop.
+      - FASTDDS_BUILTIN_TRANSPORTS=UDPv4
+    restart: unless-stopped
