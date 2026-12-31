@@ -15,6 +15,8 @@ setup(
         ('share/' + package_name, ['package.xml']),
         # Install launch files so "ros2 launch fake_motor ..." can find them
         (os.path.join('share', package_name, 'launch'), glob('launch/*.launch.py')),
+        # Motor profiles: good + deliberately broken ones
+        (os.path.join('share', package_name, 'config'), glob('config/*.yaml')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,

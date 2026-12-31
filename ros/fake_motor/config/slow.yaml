@@ -1,0 +1,6 @@
+# Motor profile "slow": BROKEN - publishes /joint_states at 10 Hz
+fake_motor:
+  ros__parameters:
+    publish_rate_hz: 10.0
+    ignore_commands: false
+    crash_after_s: 0.0

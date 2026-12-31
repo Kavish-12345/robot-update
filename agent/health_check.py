@@ -52,6 +52,7 @@ class HealthProbe(Node):
             self.cmd_changes.append((time.monotonic(), value))
 
     def reset(self):
+        self.window_start = time.monotonic()
         self.state_times.clear()
         self.samples.clear()
         # keep the last known command so we know what was active at the start
@@ -87,8 +88,11 @@ def check_rate(node, window, rate_min, rate_max, max_gap):
     times = node.state_times
     if len(times) < 2:
         return False, f'/joint_states: {len(times)} messages in {window:.0f} s'
-    rate = (len(times) - 1) / (times[-1] - times[0])
-    gap = max(b - a for a, b in zip(times, times[1:]))
+    # Count over the WHOLE observation window, and include the silence at the
+    # start and end of it: a node that dies halfway must not look healthy.
+    rate = len(times) / window
+    edges = [node.window_start] + times + [node.window_end]
+    gap = max(b - a for a, b in zip(edges, edges[1:]))
     ok = rate_min <= rate <= rate_max and gap <= max_gap
     return ok, (f'/joint_states {rate:.1f} Hz (allowed {rate_min:g}-{rate_max:g}), '
                 f'longest gap {gap * 1000:.0f} ms (allowed {max_gap * 1000:.0f})')
@@ -152,6 +156,7 @@ def main():
             spin_for(node, args.warmup)     # ignore the first moments after start
             node.reset()
             spin_for(node, args.window)     # observe the robot
+            node.window_end = time.monotonic()
             results.append(('nodes', *check_nodes(node)))
             results.append(('rate', *check_rate(node, args.window, args.rate_min,
                                                 args.rate_max, args.max_gap)))

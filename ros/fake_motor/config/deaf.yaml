@@ -1,0 +1,6 @@
+# Motor profile "deaf": BROKEN - runs fine but ignores /cmd_vel
+fake_motor:
+  ros__parameters:
+    publish_rate_hz: 50.0
+    ignore_commands: true
+    crash_after_s: 0.0

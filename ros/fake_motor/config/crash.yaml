@@ -1,0 +1,6 @@
+# Motor profile "crash": BROKEN - motor node crashes 4 s after start
+fake_motor:
+  ros__parameters:
+    publish_rate_hz: 50.0
+    ignore_commands: false
+    crash_after_s: 4.0

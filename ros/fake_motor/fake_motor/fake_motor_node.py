@@ -9,7 +9,13 @@ class FakeMotor(Node):
     def __init__(self):
         super().__init__('fake_motor')          # node name
 
-        self.rate_hz = 50.0                     # messages per second
+        # Parameters: normal releases use these defaults. A broken release
+        # changes one of them (see config/*.yaml) - same code, bad configuration.
+        self.rate_hz = self.declare_parameter('publish_rate_hz', 50.0).value
+        self.ignore_commands = self.declare_parameter('ignore_commands', False).value
+        self.crash_after_s = self.declare_parameter('crash_after_s', 0.0).value  # 0 = never
+        self.start_time = self.get_clock().now()
+
         self.dt = 1.0 / self.rate_hz            # time between messages
         self.tau = 0.2                          # motor response time [s]
         self.position = 0.0                     # wheel angle [rad]
@@ -25,12 +31,22 @@ class FakeMotor(Node):
         # Timer: calls on_timer() every dt seconds (50 times per second)
         self.create_timer(self.dt, self.on_timer)
 
-        self.get_logger().info('fake_motor started')
+        self.get_logger().info(
+            f'fake_motor started: {self.rate_hz} Hz, ignore_commands={self.ignore_commands}, '
+            f'crash_after_s={self.crash_after_s}')
 
     def on_cmd_vel(self, msg):
+        if self.ignore_commands:
+            return                                # BROKEN: pretend we never heard it
         self.target_velocity = msg.linear.x       # just remember the command
 
     def on_timer(self):
+        # BROKEN: simulate a bug that kills the node after a while
+        if self.crash_after_s > 0:
+            elapsed = (self.get_clock().now() - self.start_time).nanoseconds / 1e9
+            if elapsed > self.crash_after_s:
+                raise RuntimeError(f'simulated crash after {self.crash_after_s} s')
+
         # Move speed part of the way toward the target (10% of the gap per tick)
         alpha = self.dt / self.tau
         self.velocity += alpha * (self.target_velocity - self.velocity)

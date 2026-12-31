@@ -6,8 +6,13 @@ FROM ros:jazzy-ros-base
 
 ARG ROBOT_VERSION=dev
 ENV ROBOT_VERSION=${ROBOT_VERSION}
+# Which motor profile (config/<profile>.yaml) this release ships with.
+# "good" for real releases; slow/deaf/crash for deliberately broken test releases.
+ARG MOTOR_PROFILE=good
+ENV MOTOR_PROFILE=${MOTOR_PROFILE}
 LABEL org.opencontainers.image.title="robot-update robot software" \
-      org.opencontainers.image.version="${ROBOT_VERSION}"
+      org.opencontainers.image.version="${ROBOT_VERSION}" \
+      robot.motor_profile="${MOTOR_PROFILE}"
 
 SHELL ["/bin/bash", "-c"]
 
