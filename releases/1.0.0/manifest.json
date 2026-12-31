@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "software": {
+    "image": "robot:1.0.0",
+    "image_id": "sha256:9efc61c2a8042cad0a5f118a48ca610e393377e5c7a807b1947c041f25f202dc"
+  },
+  "firmware": null,
+  "requires": {},
+  "notes": "first release"
+}

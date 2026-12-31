@@ -1,0 +1,10 @@
+{
+  "version": "1.1.0-deaf",
+  "software": {
+    "image": "robot:1.1.0-deaf",
+    "image_id": "sha256:092f6a3c7dd4f2f31cf1e09f6e67998cc30e071ef860f6c4001551bbfbcaaa96"
+  },
+  "firmware": null,
+  "requires": {},
+  "notes": "BROKEN: motor ignores commands"
+}

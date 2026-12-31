@@ -1,0 +1,10 @@
+{
+  "version": "1.1.0-crash",
+  "software": {
+    "image": "robot:1.1.0-crash",
+    "image_id": "sha256:4762822c9b865267df4c84461e757d257f2aafd905c07b710217d2a15f83b806"
+  },
+  "firmware": null,
+  "requires": {},
+  "notes": "BROKEN: motor node crashes after 4 s"
+}

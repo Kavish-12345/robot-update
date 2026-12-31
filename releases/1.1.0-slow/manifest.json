@@ -1,0 +1,10 @@
+{
+  "version": "1.1.0-slow",
+  "software": {
+    "image": "robot:1.1.0-slow",
+    "image_id": "sha256:2d435edcfb55dfddf3ef3edadb3c23a7d48143176f939365cd9bfb934cb6c1da"
+  },
+  "firmware": null,
+  "requires": {},
+  "notes": "BROKEN: motor publishes at 10 Hz"
+}
