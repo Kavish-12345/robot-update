@@ -13,6 +13,8 @@ __pycache__/
 firmware/**/build/
 firmware/**/managed_components/
 sdkconfig.old
+firmware/**/sdkconfig
+firmware/**/dependencies.lock
 
 # Dashboard (later)
 node_modules/
