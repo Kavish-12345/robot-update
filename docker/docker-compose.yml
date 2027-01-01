@@ -12,4 +12,8 @@ services:
       # Talk over the network (UDP) only. The default shared-memory transport
       # can fail between a root container and your normal user on the laptop.
       - FASTDDS_BUILTIN_TRANSPORTS=UDPv4
+    # A tiny init process passes the stop signal on to ROS, so the container
+    # stops in about a second instead of being killed after 10 s.
+    init: true
+    stop_grace_period: 3s
     restart: unless-stopped
